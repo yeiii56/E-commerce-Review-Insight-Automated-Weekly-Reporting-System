@@ -1,0 +1,216 @@
+================================================================================
+index idx_aspect_stats_aspect
+CREATE INDEX idx_aspect_stats_aspect ON aspect_daily_stats(aspect, stat_date)
+================================================================================
+index idx_mentions_aspect
+CREATE INDEX idx_mentions_aspect  ON aspect_mentions(aspect)
+================================================================================
+index idx_mentions_date
+CREATE INDEX idx_mentions_date    ON aspect_mentions(review_date)
+================================================================================
+index idx_mentions_product
+CREATE INDEX idx_mentions_product ON aspect_mentions(product_id)
+================================================================================
+index idx_mentions_uniq
+CREATE UNIQUE INDEX idx_mentions_uniq ON aspect_mentions(review_id, aspect)
+================================================================================
+index idx_reviews_date
+CREATE INDEX idx_reviews_date      ON reviews(review_date)
+================================================================================
+index idx_reviews_product
+CREATE INDEX idx_reviews_product   ON reviews(product_id)
+================================================================================
+index idx_reviews_sentiment
+CREATE INDEX idx_reviews_sentiment ON reviews(sentiment)
+================================================================================
+index sqlite_autoindex_aspect_daily_stats_1
+
+================================================================================
+index sqlite_autoindex_aspects_1
+
+================================================================================
+index sqlite_autoindex_product_daily_stats_1
+
+================================================================================
+index sqlite_autoindex_products_1
+
+================================================================================
+index sqlite_autoindex_reviews_1
+
+================================================================================
+table aspect_daily_stats
+CREATE TABLE aspect_daily_stats (
+    stat_date        TEXT    NOT NULL,
+    product_id       TEXT    NOT NULL,
+    aspect           TEXT    NOT NULL,
+    mention_count    INTEGER NOT NULL,
+    pos_count        INTEGER NOT NULL,
+    neu_count        INTEGER NOT NULL,
+    neg_count        INTEGER NOT NULL,
+    neg_rate         REAL    NOT NULL,
+    avg_severity     REAL    NOT NULL,
+    max_severity     INTEGER NOT NULL,
+    actionable_count INTEGER NOT NULL,
+    risk_score       REAL    NOT NULL,
+    PRIMARY KEY (stat_date, product_id, aspect)
+)
+================================================================================
+table aspect_mentions
+CREATE TABLE aspect_mentions (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    review_id   INTEGER NOT NULL REFERENCES reviews(id) ON DELETE CASCADE,
+    product_id  TEXT    NOT NULL,
+    review_date TEXT    NOT NULL,
+    aspect      TEXT    NOT NULL REFERENCES aspects(aspect_key),
+    sentiment   TEXT    NOT NULL CHECK (sentiment IN ('positive', 'neutral', 'negative')),
+    severity    INTEGER NOT NULL CHECK (severity BETWEEN 1 AND 5),
+    evidence    TEXT    NOT NULL,                      -- verbatim span of review_text
+    actionable  INTEGER NOT NULL DEFAULT 0,            -- 1 = operationally fixable
+    rating      INTEGER,
+    extractor   TEXT    NOT NULL DEFAULT 'rule-v1',
+    created_at  TEXT    NOT NULL DEFAULT (datetime('now'))
+)
+================================================================================
+table aspects
+CREATE TABLE aspects (
+    aspect_key            TEXT    PRIMARY KEY,          -- e.g. "Logistics"
+    label_zh              TEXT    NOT NULL,             -- e.g. "物流"
+    label_en              TEXT    NOT NULL,
+    category              TEXT    NOT NULL DEFAULT 'product',  -- product | fulfillment | service
+    actionable_by_default INTEGER NOT NULL DEFAULT 1,
+    sort_order            INTEGER NOT NULL DEFAULT 0
+)
+================================================================================
+table ingest_rejects
+CREATE TABLE ingest_rejects (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    ingest_run_id INTEGER REFERENCES ingest_runs(id) ON DELETE CASCADE,
+    reason        TEXT    NOT NULL,
+    payload       TEXT
+)
+================================================================================
+table ingest_runs
+CREATE TABLE ingest_runs (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    source        TEXT    NOT NULL,
+    source_ref    TEXT    NOT NULL DEFAULT '',
+    started_at    TEXT    NOT NULL,
+    finished_at   TEXT,
+    rows_read     INTEGER NOT NULL DEFAULT 0,
+    rows_valid    INTEGER NOT NULL DEFAULT 0,
+    rows_inserted INTEGER NOT NULL DEFAULT 0,
+    rows_duplicate INTEGER NOT NULL DEFAULT 0,
+    rows_rejected INTEGER NOT NULL DEFAULT 0,
+    notes         TEXT    NOT NULL DEFAULT ''
+)
+================================================================================
+table product_daily_stats
+CREATE TABLE product_daily_stats (
+    product_id        TEXT    NOT NULL,
+    stat_date         TEXT    NOT NULL,
+    review_count      INTEGER NOT NULL,
+    informative_count INTEGER NOT NULL,
+    avg_rating        REAL    NOT NULL,
+    pos_count         INTEGER NOT NULL,
+    neu_count         INTEGER NOT NULL,
+    neg_count         INTEGER NOT NULL,
+    neg_rate          REAL    NOT NULL,
+    PRIMARY KEY (product_id, stat_date)
+)
+================================================================================
+table products
+CREATE TABLE products (
+    product_id    TEXT    PRIMARY KEY,
+    first_seen_at TEXT,
+    last_seen_at  TEXT,
+    review_count  INTEGER NOT NULL DEFAULT 0,
+    avg_rating    REAL,
+    neg_rate      REAL,
+    updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
+)
+================================================================================
+table reviews
+CREATE TABLE reviews (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    dedupe_hash     TEXT    NOT NULL UNIQUE,
+    product_id      TEXT    NOT NULL REFERENCES products(product_id) ON DELETE CASCADE,
+    user_hash       TEXT    NOT NULL,
+    review_text     TEXT    NOT NULL,                  -- cleaned text used for analysis
+    review_text_raw TEXT    NOT NULL DEFAULT '',       -- original text (audit only)
+    rating          INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    sentiment       TEXT    NOT NULL CHECK (sentiment IN ('positive', 'neutral', 'negative')),
+    sentiment_raw   TEXT,                              -- label as provided by the source
+    review_time     TEXT    NOT NULL,                  -- 'YYYY-MM-DD HH:MM:SS'
+    review_date     TEXT    NOT NULL,                  -- 'YYYY-MM-DD'
+    source          TEXT    NOT NULL,                  -- 'dataset' | 'scraper'
+    source_ref      TEXT    NOT NULL DEFAULT '',
+    is_informative  INTEGER NOT NULL DEFAULT 1,        -- 0 = platform placeholder text
+    flags           TEXT    NOT NULL DEFAULT '',       -- comma separated quality flags
+    ingest_run_id   INTEGER REFERENCES ingest_runs(id) ON DELETE SET NULL,
+    created_at      TEXT    NOT NULL DEFAULT (datetime('now'))
+)
+================================================================================
+table sqlite_sequence
+CREATE TABLE sqlite_sequence(name,seq)
+================================================================================
+view v_aspect_summary
+CREATE VIEW v_aspect_summary AS
+SELECT
+    m.aspect,
+    COUNT(*)                                                   AS mention_count,
+    SUM(CASE WHEN m.sentiment = 'positive' THEN 1 ELSE 0 END)  AS pos_count,
+    SUM(CASE WHEN m.sentiment = 'neutral'  THEN 1 ELSE 0 END)  AS neu_count,
+    SUM(CASE WHEN m.sentiment = 'negative' THEN 1 ELSE 0 END)  AS neg_count,
+    ROUND(AVG(m.severity), 3)                                  AS avg_severity,
+    MAX(m.severity)                                            AS max_severity,
+    SUM(m.actionable)                                          AS actionable_count
+FROM aspect_mentions m
+GROUP BY m.aspect
+================================================================================
+view v_product_health
+CREATE VIEW v_product_health AS
+SELECT
+    p.product_id,
+    p.review_count,
+    p.avg_rating,
+    p.neg_rate,
+    SUM(CASE WHEN m.sentiment = 'negative' THEN 1 ELSE 0 END)  AS neg_mentions,
+    COUNT(m.id)                                                AS mentions
+FROM products p
+LEFT JOIN aspect_mentions m ON m.product_id = p.product_id
+GROUP BY p.product_id
+================================================================================
+-- rows aspect_daily_stats: 0
+-- rows aspect_mentions: 368401
+-- rows aspects: 12
+-- rows ingest_rejects: 0
+-- rows ingest_runs: 1
+-- rows product_daily_stats: 0
+-- rows products: 259
+-- rows reviews: 230717
+-- rows sqlite_sequence: 3
+
+-- aspect_daily_stats cols=['stat_date', 'product_id', 'aspect', 'mention_count', 'pos_count', 'neu_count', 'neg_count', 'neg_rate', 'avg_severity', 'max_severity', 'actionable_count', 'risk_score']
+
+-- aspect_mentions cols=['id', 'review_id', 'product_id', 'review_date', 'aspect', 'sentiment', 'severity', 'evidence', 'actionable', 'rating', 'extractor', 'created_at']
+--   (1, 1, '100055922033', '2023-12-13', 'Quality', 'positive', 1, '一看品质上乘', 0, 5, 'rule-v1', '2026-10-22 10:10:11')
+--   (2, 1, '100055922033', '2023-12-13', 'Packaging', 'positive', 1, '包装精美', 0, 5, 'rule-v1', '2026-10-22 10:10:11')
+
+-- aspects cols=['aspect_key', 'label_zh', 'label_en', 'category', 'actionable_by_default', 'sort_order']
+--   ('Efficacy', '疗效', 'Efficacy', 'product', 1, 0)
+--   ('Quality', '品质', 'Quality', 'product', 1, 1)
+
+-- ingest_rejects cols=['id', 'ingest_run_id', 'reason', 'payload']
+
+-- ingest_runs cols=['id', 'source', 'source_ref', 'started_at', 'finished_at', 'rows_read', 'rows_valid', 'rows_inserted', 'rows_duplicate', 'rows_rejected', 'notes']
+--   (1, 'dataset', 'C:\\Users\\33368\\Desktop\\Chinese-Herbal-Medicine-Sentiment\\data', '2026-10-22 18:09:20', '2026-10-22 18:10:05', 234879, 234879, 230717, 4162, 0, '')
+
+-- product_daily_stats cols=['product_id', 'stat_date', 'review_count', 'informative_count', 'avg_rating', 'pos_count', 'neu_count', 'neg_count', 'neg_rate']
+
+-- products cols=['product_id', 'first_seen_at', 'last_seen_at', 'review_count', 'avg_rating', 'neg_rate', 'updated_at']
+--   ('100027655983', '2022-03-24 16:01:04', '2024-06-30 10:31:30', 1120, 4.665178571428571, 0.05089285714285714, '2026-10-22 10:10:04')
+--   ('10081718972116', '2023-09-26 18:24:16', '2024-06-28 21:53:44', 100, 4.7, 0.07, '2026-10-22 10:10:04')
+
+-- reviews cols=['id', 'dedupe_hash', 'product_id', 'user_hash', 'review_text', 'review_text_raw', 'rating', 'sentiment', 'sentiment_raw', 'review_time', 'review_date', 'source', 'source_ref', 'is_informative', 'flags', 'ingest_run_id', 'created_at']
+--   (1, '694d71082f35640425cb6e5e5673d7193cdf46af', '100055922033', 'e053075d664d1b6e', '包装精美，一看品质上乘，颗颗饱满干净，而且生产日期新鲜，是近期生产，没有踩雷！每天喝点茯苓泡的茶，对脾胃肝肾都有好处！大品牌喝着放心！', '包装精美，一看品质上乘，颗颗饱满干净，而且生产日期新鲜，是近期生产，没有踩雷！每天喝点茯苓泡的茶，对脾胃肝肾都有好处！大品牌喝着放心！', 5, 'positive', 'positive', '2023-12-13 12:16:37', '2023-12-13', 'dataset', '100055922033-好评.xls', 1, '', 1, '2026-10-22 10:09:21')
+--   (2, '7b547e4e91d72b0af2455cda0ff5c99747263b1b', '10026036562825', '05e5ec2c02265976', '配送快速，包装完好，服务周到，吃完还会回购。', '配送快速，包装完好，服务周到，吃完还会回购。', 5, 'positive', 'positive', '2023-06-09 12:00:56', '2023-06-09', 'dataset', '10026036562825-好评.xls', 1, '', 1, '2026-10-22 10:09:21')

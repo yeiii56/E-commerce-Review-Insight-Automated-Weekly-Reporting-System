@@ -1,0 +1,3 @@
+pandas>=1.3.0
+pyarrow>=8.0.0          # parquet support for pandas.read_parquet
+xlrd>=2.0.0             # optional: legacy .xls crawl files
