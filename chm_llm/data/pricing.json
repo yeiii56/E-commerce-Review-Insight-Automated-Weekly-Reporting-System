@@ -1,0 +1,23 @@
+{
+  "_comment": "Price overrides in CNY per 1,000 tokens. Update these from each provider's billing page before the final report; they are estimates used for the metrics panel.",
+  "deepseek-chat": {
+    "prompt": 0.002,
+    "completion": 0.008
+  },
+  "deepseek-flash": {
+    "prompt": 0.002,
+    "completion": 0.008
+  },
+  "qwen-plus": {
+    "prompt": 0.0008,
+    "completion": 0.002
+  },
+  "hunyuan-standard": {
+    "prompt": 0.0003,
+    "completion": 0.001
+  },
+  "gpt-4o-mini": {
+    "prompt": 0.0011,
+    "completion": 0.0043
+  }
+}
