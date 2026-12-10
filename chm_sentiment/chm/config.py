@@ -12,7 +12,7 @@ DB_PATH = Path(os.environ.get("CHM_DB", BASE_DIR.parent / "data" / "chm.db"))
 DATASET_DIR = Path(
     os.environ.get(
         "CHM_DATASET_DIR",
-        r"C:\Users\33368\Desktop\Chinese-Herbal-Medicine-Sentiment\data",
+        BASE_DIR.parent / "data" / "Chinese-Herbal-Medicine-Sentiment" / "data",
     )
 )
 
