@@ -1,0 +1,447 @@
+
+##########################################################################################
+# FILE __init__.cpython-311.pyc
+##########################################################################################
+## CODE <module>  args=()
+   doc: 'Chinese Herbal Medicine review sentiment pipeline.'
+   names: ('__doc__', '__version__')
+   consts: ['Chinese Herbal Medicine review sentiment pipeline.', '1.0.0', None]
+
+##########################################################################################
+# FILE adapters.cpython-311.pyc
+##########################################################################################
+## CODE <module>  args=()
+   doc: 'Scraper / source adapters.\n\nEverything upstream of the pipeline (the Hugging Face parquet export, a live\nscraper dumping JSONL, a legacy ``.xls`` crawl) is adapted to the same\n:class:`~chm.models.ReviewRecord`, so cleaning, storage and aggregation never\nneed to know where a review came from.\n\nAdding a new source = subclass :class:`BaseAdapter` and implement\n``iter_records()``.\n'
+   names: ('__doc__', '__future__', 'annotations', 'json', 'logging', 're', 'pathlib', 'Path', 'typing', 'Iterable', 'Iterator', 'pandas', 'pd', 'models', 'ReviewRecord', 'getLogger', '__name__', 'log', 'FIELD_ALIASES', 'BUCKET_TO_SENTIMENT', 'compile', '_XLS_NAME_RE', '_canonical_map', 'record_from_mapping', 'BaseAdapter', 'ParquetDatasetAdapter', 'TabularScraperAdapter', 'JsonScraperAdapter', 'XlsScraperAdapter', 'build_adapter')
+   consts: ['Scraper / source adapters.\n\nEverything upstream of the pipeline (the Hugging Face parquet export, a live\nscraper dumping JSONL, a legacy ``.xls`` crawl) is adapted to the same\n:class:`~chm.models.ReviewRecord`, so cleaning, storage and aggregation never\nneed to know where a review came from.\n\nAdding a new source = subclass :class:`BaseAdapter` and implement\n``iter_records()``.\n', 0, ('annotations',), None, ('Path',), ('Iterable', 'Iterator'), 1, ('ReviewRecord',), ('product_id', 'productid', 'productId', 'sku', 'sku_id', 'item_id', 'goods_id', 'goodsId', '商品id', '商品ID', '商品编号', '商品编码', '产品id', '产品ID'), ('username', 'user_name', 'user_id', 'userid', 'userId', 'user', 'nick', 'nickname', '用户名', '用户id', '用户ID', '用户昵称', '昵称', '会员名'), ('review_text', 'review', 'content', 'comment', 'text', 'body', '评论内容', '评论', '内容', '评价内容', '评价', '买家评价', '文本'), ('rating', 'score', 'star', 'stars', 'rating_score', '评分', '星级', '分数', '得分', '总体评分'), ('sentiment_label', 'sentiment', 'label', 'polarity', '情感标签', '情感', '评价类型', '评论类型', '类型', '好评差评', '标签'), ('review_time', 'time', 'created_at', 'create_time', 'date', 'publish_time', 'timestamp', '评论时间', '评价时间', '时间', '日期', '下单时间'), ('source_file', 'source', 'file', '来源文件', '文件名'), ('product_id', 'user_key', 'review_text', 'rating', 'sentiment_label', 'review_time', 'source_ref'), 'positive', 'neutral', 'negative', ('好评', '中评', '差评'), '(?P<product>\\d+)[-_](?P<bucket>好评|中评|差评)', 'columns', 'Iterable[str]', 'return', 'dict', '', ('source_ref',), 'raw', 'mapping', 'source', 'str', 'source_ref', 'ReviewRecord', 'BaseAdapter', 'ParquetDatasetAdapter', 'TabularScraperAdapter', 'JsonScraperAdapter', 'XlsScraperAdapter', ('train', 'validation'), 'kind', 'path', 'str | Path', 'splits', ('columns', 'Iterable[str]', 'return', 'dict'), ('raw', 'dict', 'mapping', 'dict', 'source', 'str', 'source_ref', 'str', 'return', 'ReviewRecord'), (('train', 'validation'),), ('kind', 'str', 'path', 'str | Path', 'splits', 'Iterable[str]', 'return', 'BaseAdapter')]
+    ## CODE _canonical_map  args=('columns',)
+       doc: 'Build {raw_column: canonical_field} for one header row.'
+       names: ('FIELD_ALIASES', 'items', 'lower')
+       consts: ['Build {raw_column: canonical_field} for one header row.']
+        ## CODE <dictcomp>  args=('.0',)
+           names: ('str', 'strip', 'lower')
+           consts: []
+    ## CODE record_from_mapping  args=('raw', 'mapping')
+       doc: 'Turn an arbitrary raw dict into a canonical ReviewRecord.'
+       names: ('items', 'ReviewRecord', 'get')
+       consts: ['Turn an arbitrary raw dict into a canonical ReviewRecord.', 'product_id', 'user_key', 'review_text', 'rating', 'sentiment_label', 'review_time', 'source_ref', ('product_id', 'user_key', 'review_text', 'rating', 'sentiment_label', 'review_time', 'source', 'source_ref', 'raw')]
+        ## CODE <dictcomp>  args=('.0',)
+           names: ('get',)
+           consts: []
+    ## CODE BaseAdapter  args=()
+       doc: 'BaseAdapter'
+       names: ('__name__', '__module__', '__qualname__', '__doc__', 'source', '__init__', 'iter_records')
+       consts: ['BaseAdapter', 'Interface every source adapter implements.', 'scraper', 'path', 'str | Path', 'return', 'Iterator[ReviewRecord]', None, ('path', 'str | Path'), ('return', 'Iterator[ReviewRecord]')]
+        ## CODE __init__  args=('self', 'path')
+           names: ('Path', 'path')
+           consts: [None]
+        ## CODE iter_records  args=('self',)
+           names: ('NotImplementedError',)
+           consts: [None]
+    ## CODE ParquetDatasetAdapter  args=()
+       doc: 'ParquetDatasetAdapter'
+       names: ('__name__', '__module__', '__qualname__', '__doc__', 'source', '__init__', '_files', 'iter_records', '__classcell__')
+       consts: ['ParquetDatasetAdapter', 'Hugging Face export: ``data/train-*.parquet`` + ``validation-*.parquet``.', 'dataset', ('train', 'validation'), 'path', 'str | Path', 'splits', 'Iterable[str]', 'return', 'list[Path]', 'Iterator[ReviewRecord]', (('train', 'validation'),), ('path', 'str | Path', 'splits', 'Iterable[str]'), ('return', 'list[Path]'), ('return', 'Iterator[ReviewRecord]')]
+        ## CODE __init__  args=('self', 'path', 'splits')
+           names: ('super', '__init__', 'tuple', 'splits')
+           consts: [None]
+        ## CODE _files  args=('self',)
+           names: ('path', 'is_file', 'splits', 'extend', 'sorted', 'glob')
+           consts: [None, '-*.parquet', '*.parquet']
+        ## CODE iter_records  args=('self',)
+           names: ('_files', 'log', 'info', 'name', 'pd', 'read_parquet', '_canonical_map', 'columns', 'set', 'values', 'ValueError', 'sorted', 'itertuples', '_asdict', 'record_from_mapping', 'source')
+           consts: [None, 'reading %s', 'product_id', 'review_text', ': missing columns ', False, ('index',), ('source', 'source_ref')]
+    ## CODE TabularScraperAdapter  args=()
+       doc: 'TabularScraperAdapter'
+       names: ('__name__', '__module__', '__qualname__', '__doc__', 'source', 'iter_records', '_files')
+       consts: ['TabularScraperAdapter', 'CSV / TSV exports produced by a scraper.', 'scraper', 'return', 'Iterator[ReviewRecord]', 'list[Path]', None, ('return', 'Iterator[ReviewRecord]'), ('return', 'list[Path]')]
+        ## CODE iter_records  args=('self',)
+           names: ('_files', 'log', 'info', 'name', 'suffix', 'lower', 'pd', 'read_csv', 'str', '_canonical_map', 'columns', 'itertuples', '_asdict', 'record_from_mapping', 'source')
+           consts: [None, 'reading %s', '.tsv', '\t', ',', False, ('sep', 'dtype', 'keep_default_na'), ('index',), ('source', 'source_ref')]
+        ## CODE _files  args=('self',)
+           names: ('path', 'is_file', 'extend', 'sorted', 'glob')
+           consts: [None, ('*.csv', '*.tsv')]
+    ## CODE JsonScraperAdapter  args=()
+       doc: 'JsonScraperAdapter'
+       names: ('__name__', '__module__', '__qualname__', '__doc__', 'source', 'iter_records', 'staticmethod', '_load', '_files')
+       consts: ['JsonScraperAdapter', 'JSON array / ``{"data": [...]}`` / JSON Lines dumps.', 'scraper', 'return', 'Iterator[ReviewRecord]', 'file', 'Path', 'Iterable[dict]', 'list[Path]', None, ('return', 'Iterator[ReviewRecord]'), ('file', 'Path', 'return', 'Iterable[dict]'), ('return', 'list[Path]')]
+        ## CODE iter_records  args=('self',)
+           names: ('_files', 'log', 'info', 'name', '_load', 'isinstance', 'dict', '_canonical_map', 'keys', 'record_from_mapping', 'source')
+           consts: [None, 'reading %s', ('source', 'source_ref')]
+        ## CODE _load  args=('file',)
+           names: ('suffix', 'lower', 'open', 'strip', 'json', 'loads', 'load', 'isinstance', 'dict', 'get')
+           consts: [None, '.jsonl', 'r', 'utf-8', ('encoding',), 'data', 'reviews']
+        ## CODE _files  args=('self',)
+           names: ('path', 'is_file', 'extend', 'sorted', 'glob')
+           consts: [None, ('*.json', '*.jsonl')]
+    ## CODE XlsScraperAdapter  args=()
+       doc: 'XlsScraperAdapter'
+       names: ('__name__', '__module__', '__qualname__', '__doc__', 'source', 'iter_records', '_files')
+       consts: ['XlsScraperAdapter', 'Legacy ``<product_id>-<好评|中评|差评>.xls`` crawl files.\n\n    The filename carries the product id and the sentiment bucket, which is\n    used when the sheet itself has no rating column.\n    ', 'scraper', 'return', 'Iterator[ReviewRecord]', 'list[Path]', None, ('return', 'Iterator[ReviewRecord]'), ('return', 'list[Path]')]
+        ## CODE iter_records  args=('self',)
+           names: ('xlrd', 'ImportError', 'log', 'warning', '_files', 'info', 'name', '_XLS_NAME_RE', 'search', 'group', 'pd', 'read_excel', 'str', 'Exception', 'error', '_canonical_map', 'columns', 'itertuples', '_asdict', 'record_from_mapping', 'source', 'product_id', 'rating', 'BUCKET_TO_SENTIMENT', 'sentiment_label')
+           consts: [None, 0, 'xlrd is not installed - .xls files may fail to open; convert them to .xlsx or CSV first', 'reading %s', 'product', 'bucket', False, ('dtype', 'keep_default_na'), 'cannot read %s: %s', ('index',), ('source', 'source_ref'), (None, '')]
+        ## CODE _files  args=('self',)
+           names: ('path', 'is_file', 'extend', 'sorted', 'glob')
+           consts: [None, ('*.xls', '*.xlsx')]
+    ## CODE build_adapter  args=('kind', 'path', 'splits')
+       doc: 'Factory used by the CLI: ``dataset | json | csv | xls``.'
+       names: ('lower', 'ParquetDatasetAdapter', 'JsonScraperAdapter', 'TabularScraperAdapter', 'XlsScraperAdapter', 'ValueError')
+       consts: ['Factory used by the CLI: ``dataset | json | csv | xls``.', '', ('dataset', 'parquet', 'hf'), ('splits',), ('json', 'jsonl'), ('csv', 'tsv'), ('xls', 'xlsx', 'excel'), 'unknown source kind: ', ' (expected dataset|json|csv|xls)']
+
+##########################################################################################
+# FILE aggregate.cpython-311.pyc
+##########################################################################################
+## CODE <module>  args=()
+   doc: 'Aggregation logic: materialised daily stats, summaries, trends, alerts.\n\nScoring model\n-------------\n``risk_score`` (0-100) combines three signals so that a single loud\ncomplaint cannot outrank a systematic problem:\n\n    risk = 100 * neg_rate * (avg_severity / 5) * volume_weight\n    volume_weight = min(1, log10(1 + mentions) / log10(1 + 30))\n\nThe volume weight saturates at 30 mentions (config.VOLUME_SATURATION), so\n30 mentions count "fully" while 3 mentions only count ~35%.\n'
+   names: ('__doc__', '__future__', 'annotations', 'logging', 'math', 'typing', 'Sequence', 'config', 'ALERT_MIN_MENTIONS', 'ALERT_NEG_RATE', 'ALERT_SEVERITY', 'ALERT_SPIKE_DELTA', 'ALL_PRODUCTS', 'DEFAULT_RECENT_DAYS', 'VOLUME_SATURATION', 'getLogger', '__name__', 'log', 'risk_score', '_where', 'build_daily_stats', '_stat_row', '_rolled_up', '_count', 'aspect_summary', '_aspect_order', 'sample_evidence', 'product_scorecard', '_date_clause', '_date_params', 'trend', 'compare_windows', '_max_date', '_shift', 'alerts', 'overview')
+   consts: ['Aggregation logic: materialised daily stats, summaries, trends, alerts.\n\nScoring model\n-------------\n``risk_score`` (0-100) combines three signals so that a single loud\ncomplaint cannot outrank a systematic problem:\n\n    risk = 100 * neg_rate * (avg_severity / 5) * volume_weight\n    volume_weight = min(1, log10(1 + mentions) / log10(1 + 30))\n\nThe volume weight saturates at 30 mentions (config.VOLUME_SATURATION), so\n30 mentions count "fully" while 3 mentions only count ~35%.\n', 0, ('annotations',), None, ('Sequence',), 1, ('ALERT_MIN_MENTIONS', 'ALERT_NEG_RATE', 'ALERT_SEVERITY', 'ALERT_SPIKE_DELTA', 'ALL_PRODUCTS', 'DEFAULT_RECENT_DAYS', 'VOLUME_SATURATION'), 'neg_rate', 'float', 'avg_severity', 'mentions', 'int', 'return', 'review_date', 'product_id', 'str | None', 'start', 'end', 'date_col', 'str', 'tuple[str, list]', 'dict', 'row', 'tuple', 'rows', 'Sequence[tuple]', 'list[tuple]', 'table', True, 'with_evidence', 'bool', 'list[dict]', 'list[str]', 3, 'aspect', 'limit', 20, 'list', 'days', 'date', 'min_mentions', 'severity', ('neg_rate', 'float', 'avg_severity', 'float', 'mentions', 'int', 'return', 'float'), ('review_date',), ('product_id', 'str | None', 'start', 'str | None', 'end', 'str | None', 'date_col', 'str', 'return', 'tuple[str, list]'), (None, None), ('start', 'str | None', 'end', 'str | None', 'return', 'dict'), ('row', 'dict', 'return', 'tuple'), ('rows', 'Sequence[tuple]', 'return', 'list[tuple]'), ('table', 'str', 'return', 'int'), (None, None, None, True), ('product_id', 'str | None', 'start', 'str | None', 'end', 'str | None', 'with_evidence', 'bool', 'return', 'list[dict]'), ('return', 'list[str]'), (None, None, None, 3), ('aspect', 'str', 'product_id', 'str | None', 'start', 'str | None', 'end', 'str | None', 'limit', 'int', 'return', 'list[dict]'), (None, None, 20), ('start', 'str | None', 'end', 'str | None', 'limit', 'int', 'return', 'list[dict]'), ('start', 'str | None', 'end', 'str | None', 'return', 'str'), ('start', 'str | None', 'end', 'str | None', 'return', 'list'), (None, None, None, None), ('aspect', 'str | None', 'product_id', 'str | None', 'start', 'str | None', 'end', 'str | None', 'return', 'list[dict]'), ('days', 'int', 'product_id', 'str | None', 'end', 'str | None', 'return', 'list[dict]'), ('return', 'str | None'), ('date', 'str', 'days', 'int', 'return', 'str'), ('min_mentions', 'int', 'neg_rate', 'float', 'severity', 'float', 'days', 'int', 'product_id', 'str | None', 'return', 'list[dict]'), ('return', 'dict')]
+    ## CODE risk_score  args=('neg_rate', 'avg_severity', 'mentions')
+       doc: '0-100 risk score; see module docstring.'
+       names: ('min', 'math', 'log10', 'VOLUME_SATURATION', 'round')
+       consts: ['0-100 risk score; see module docstring.', 0.0, 1.0, 1, 100.0, 5.0, 2]
+    ## CODE _where  args=('product_id', 'start', 'end', 'date_col')
+       names: ('ALL_PRODUCTS', 'append', 'join')
+       consts: [None, 'product_id = ?', ' >= ?', ' <= ?', ' WHERE ', ' AND ', '']
+    ## CODE build_daily_stats  args=('conn', 'start', 'end')
+       doc: 'Rebuild product_daily_stats and aspect_daily_stats.\n\n    Both tables also get a cross-product roll-up row keyed ``__ALL__``.\n    '
+       names: ('_where', 'execute', 'ALL_PRODUCTS', 'fetchall', 'extend', '_rolled_up', 'executemany', 'commit', '_count', 'log', 'info')
+       consts: ['Rebuild product_daily_stats and aspect_daily_stats.\n\n    Both tables also get a cross-product roll-up row keyed ``__ALL__``.\n    ', None, 'DELETE FROM product_daily_stats', 'DELETE FROM aspect_daily_stats', "\n        INSERT INTO product_daily_stats\n        SELECT product_id, review_date, COUNT(*), SUM(is_informative),\n               AVG(rating),\n               SUM(CASE WHEN sentiment = 'positive' THEN 1 ELSE 0 END),\n               SUM(CASE WHEN sentiment = 'neutral'  THEN 1 ELSE 0 END),\n               SUM(CASE WHEN sentiment = 'negative' THEN 1 ELSE 0 END),\n               SUM(CASE WHEN sentiment = 'negative' THEN 1 ELSE 0 END) * 1.0 / COUNT(*)\n          FROM reviews", '\n         GROUP BY product_id, review_date\n    ', "\n        INSERT INTO product_daily_stats\n        SELECT '", "', review_date, COUNT(*), SUM(is_informative),\n               AVG(rating),\n               SUM(CASE WHEN sentiment = 'positive' THEN 1 ELSE 0 END),\n               SUM(CASE WHEN sentiment = 'neutral'  THEN 1 ELSE 0 END),\n               SUM(CASE WHEN sentiment = 'negative' THEN 1 ELSE 0 END),\n               SUM(CASE WHEN sentiment = 'negative' THEN 1 ELSE 0 END) * 1.0 / COUNT(*)\n          FROM reviews", '\n         GROUP BY review_date\n    ', "\n        SELECT review_date     AS stat_date,\n               product_id,\n               aspect,\n               COUNT(*)        AS mention_count,\n               SUM(CASE WHEN sentiment = 'positive' THEN 1 ELSE 0 END) AS pos_count,\n               SUM(CASE WHEN sentiment = 'neutral'  THEN 1 ELSE 0 END) AS neu_count,\n               SUM(CASE WHEN sentiment = 'negative' THEN 1 ELSE 0 END) AS neg_count,\n               AVG(severity)   AS avg_severity,\n               MAX(severity)   AS max_severity,\n               SUM(actionable) AS actionable_count\n          FROM aspect_mentions", '\n         GROUP BY review_date, product_id, aspect\n    ', '\n        INSERT OR REPLACE INTO aspect_daily_stats\n            (stat_date, product_id, aspect, mention_count, pos_count, neu_count,\n             neg_count, neg_rate, avg_severity, max_severity, actionable_count,\n             risk_score)\n        VALUES (?,?,?,?,?,?,?,?,?,?,?,?)\n    ', 'product_daily_stats', 'aspect_daily_stats', ('product_days', 'aspect_days'), 'daily stats rebuilt: %s']
+        ## CODE <listcomp>  args=('.0',)
+           names: ('_stat_row', 'dict')
+           consts: []
+    ## CODE _stat_row  args=('row',)
+       names: ('round', 'risk_score')
+       consts: [None, 'mention_count', 'neg_count', 0.0, 'stat_date', 'product_id', 'aspect', 'pos_count', 'neu_count', 4, 'avg_severity', 3, 'max_severity', 'actionable_count']
+    ## CODE _rolled_up  args=('rows',)
+       doc: 'Collapse per-product rows into cross-product (__ALL__) rows.'
+       names: ('setdefault', 'max', 'items', 'append', 'ALL_PRODUCTS', 'round', 'risk_score')
+       consts: ['Collapse per-product rows into cross-product (__ALL__) rows.', 0, 2, (0, 0, 0, 0, 0.0, 0, 0), 3, 1, 4, 5, 6, 8, 9, 10, 0.0]
+    ## CODE _count  args=('conn', 'table')
+       names: ('int', 'execute', 'fetchone')
+       consts: [None, 'SELECT COUNT(*) FROM ', 0]
+    ## CODE aspect_summary  args=('conn', 'product_id', 'start', 'end', 'with_evidence')
+       doc: 'Aspect leaderboard with sentiment mix, severity and risk score.'
+       names: ('_where', 'execute', 'fetchall', 'enumerate', '_aspect_order', 'dict', 'round', 'risk_score', 'sample_evidence', 'append', 'sort')
+       consts: ['Aspect leaderboard with sentiment mix, severity and risk score.', "\n        SELECT aspect,\n               COUNT(*) AS mention_count,\n               SUM(CASE WHEN sentiment = 'positive' THEN 1 ELSE 0 END) AS pos_count,\n               SUM(CASE WHEN sentiment = 'neutral'  THEN 1 ELSE 0 END) AS neu_count,\n               SUM(CASE WHEN sentiment = 'negative' THEN 1 ELSE 0 END) AS neg_count,\n               AVG(severity) AS avg_severity,\n               MAX(severity) AS max_severity,\n               SUM(actionable) AS actionable_count\n          FROM aspect_mentions", '\n         GROUP BY aspect\n    ', 'mention_count', 'neg_count', 4, 0.0, 'neg_rate', 'avg_severity', 3, 'risk_score', 'aspect', ('limit',), 'evidence', ('key',)]
+        ## CODE <dictcomp>  args=('.0',)
+           names: ()
+           consts: []
+        ## CODE <lambda>  args=('r',)
+           names: ('get',)
+           consts: [None, 'risk_score', 'aspect', 99]
+    ## CODE _aspect_order  args=('conn',)
+       names: ('execute', 'fetchall')
+       consts: [None, 'SELECT aspect_key FROM aspects ORDER BY sort_order']
+        ## CODE <listcomp>  args=('.0',)
+           names: ()
+           consts: [0]
+    ## CODE sample_evidence  args=('conn', 'aspect', 'product_id', 'start', 'end', 'limit')
+       doc: 'Highest-severity verbatim quotes for one aspect.'
+       names: ('_where', 'execute', 'fetchall')
+       consts: ['Highest-severity verbatim quotes for one aspect.', '\n        SELECT sentiment, severity, evidence, product_id, review_date\n          FROM aspect_mentions', ' AND', ' WHERE', ' aspect = ?\n         ORDER BY severity DESC, id\n         LIMIT ?\n    ']
+        ## CODE <listcomp>  args=('.0',)
+           names: ('dict',)
+           consts: []
+    ## CODE product_scorecard  args=('conn', 'start', 'end', 'limit')
+       doc: 'Per-product health: volume, rating, risk and worst aspects.'
+       names: ('_where', 'execute', 'fetchall', 'dict', 'round', '_date_clause', '_date_params', 'sum', 'risk_score', 'append')
+       consts: ['Per-product health: volume, rating, risk and worst aspects.', None, "\n        SELECT r.product_id,\n               COUNT(*)                                                  AS review_count,\n               AVG(r.rating)                                             AS avg_rating,\n               SUM(CASE WHEN r.sentiment = 'negative' THEN 1 ELSE 0 END) AS neg_count,\n               SUM(CASE WHEN r.sentiment = 'negative' THEN 1 ELSE 0 END) * 1.0\n                   / COUNT(*)                                            AS neg_rate\n          FROM reviews r", '\n         GROUP BY r.product_id\n         ORDER BY neg_rate DESC, review_count DESC\n         LIMIT ?\n    ', 'avg_rating', 3, 'neg_rate', 4, "\n            SELECT aspect, COUNT(*) AS mentions,\n                   SUM(CASE WHEN sentiment = 'negative' THEN 1 ELSE 0 END) AS neg_count,\n                   AVG(severity) AS avg_severity\n              FROM aspect_mentions\n             WHERE product_id = ?", '\n             GROUP BY aspect\n             ORDER BY neg_count DESC\n             LIMIT 3\n        ', 'product_id', 'top_negative_aspects', 0.0, 'review_count', 'risk_score']
+        ## CODE <listcomp>  args=('.0',)
+           doc: 'avg_severity'
+           names: ('dict', 'round')
+           consts: ['avg_severity', 3]
+        ## CODE <genexpr>  args=('.0',)
+           doc: 'mentions'
+           names: ()
+           consts: ['mentions', None]
+        ## CODE <genexpr>  args=('.0',)
+           doc: 'avg_severity'
+           names: ()
+           consts: ['avg_severity', 'mentions', None]
+    ## CODE _date_clause  args=('start', 'end')
+       names: ()
+       consts: [None, ' AND review_date BETWEEN ? AND ?', ' AND review_date >= ?', ' AND review_date <= ?', '']
+    ## CODE _date_params  args=('start', 'end')
+       names: ()
+       consts: [None]
+        ## CODE <listcomp>  args=('.0',)
+           names: ()
+           consts: []
+    ## CODE trend  args=('conn', 'aspect', 'product_id', 'start', 'end')
+       doc: 'Daily series from the materialised aspect_daily_stats table.'
+       names: ('ALL_PRODUCTS', 'append', 'execute', 'fetchall')
+       consts: ['Daily series from the materialised aspect_daily_stats table.', 'SELECT stat_date, aspect, mention_count, neg_count, neg_rate, avg_severity, risk_score FROM aspect_daily_stats WHERE product_id = ?', ' AND aspect = ?', ' AND stat_date >= ?', ' AND stat_date <= ?', ' ORDER BY stat_date, aspect']
+        ## CODE <listcomp>  args=('.0',)
+           names: ('dict',)
+           consts: []
+    ## CODE compare_windows  args=('conn', 'days', 'product_id', 'end')
+       doc: 'Current window vs the previous window of the same length, per aspect.'
+       names: ('_max_date', '_shift', 'items', 'get', 'append', 'round', 'risk_score', 'sort')
+       consts: ['Current window vs the previous window of the same length, per aspect.', 1, 2, 'a', 'str', 'b', 'return', 'dict[str, dict]', 0, ('mentions', 'neg_count', 'avg_severity'), 'mentions', 'neg_count', 0.0, 4, 'avg_severity', 3, ('aspect', 'mentions', 'prev_mentions', 'neg_rate', 'prev_neg_rate', 'delta_neg_rate', 'avg_severity', 'risk_score'), ('key',), ('a', 'str', 'b', 'str', 'return', 'dict[str, dict]')]
+        ## CODE window  args=('a', 'b')
+           names: ('execute', 'ALL_PRODUCTS', 'fetchall')
+           consts: [None, '\n            SELECT aspect,\n                   SUM(mention_count) AS mentions,\n                   SUM(neg_count)     AS neg_count,\n                   AVG(avg_severity)  AS avg_severity\n              FROM aspect_daily_stats\n             WHERE product_id = ? AND stat_date BETWEEN ? AND ?\n             GROUP BY aspect\n        ']
+            ## CODE <dictcomp>  args=('.0',)
+               doc: 'aspect'
+               names: ('dict',)
+               consts: ['aspect']
+        ## CODE <lambda>  args=('r',)
+           names: ()
+           consts: [None, 'delta_neg_rate']
+    ## CODE _max_date  args=('conn',)
+       names: ('execute', 'fetchone')
+       consts: [None, 'SELECT MAX(stat_date) FROM aspect_daily_stats', 0]
+    ## CODE _shift  args=('date', 'days')
+       names: ('datetime', 'timedelta', 'strptime', 'strftime')
+       consts: [None, 0, ('datetime', 'timedelta'), '%Y-%m-%d', ('days',)]
+    ## CODE alerts  args=('conn', 'min_mentions', 'neg_rate', 'severity', 'days', 'product_id')
+       doc: 'Actionable alerts: high-risk aspects + week-over-week spikes.'
+       names: ('_max_date', 'aspect_summary', '_shift', 'append', 'compare_windows', 'ALERT_SPIKE_DELTA')
+       consts: ['Actionable alerts: high-risk aspects + week-over-week spikes.', 1, None, ('product_id', 'start', 'end'), 'mention_count', 'neg_rate', 'avg_severity', 'critical', 'warning', 'aspect', 'risk_score', 'actionable_count', 'evidence', 2, ('level', 'aspect', 'mentions', 'neg_rate', 'avg_severity', 'risk_score', 'actionable_count', 'evidence'), ('days', 'product_id', 'end'), 'mentions', 'delta_neg_rate', 'spike', 'prev_neg_rate', ('level', 'aspect', 'mentions', 'neg_rate', 'prev_neg_rate', 'delta_neg_rate', 'risk_score')]
+    ## CODE overview  args=('conn',)
+       doc: 'Top-line KPIs for a dashboard header.'
+       names: ('execute', 'fetchone', 'dict', 'get', 'round')
+       consts: ['Top-line KPIs for a dashboard header.', "\n        SELECT COUNT(*) AS reviews,\n               COUNT(DISTINCT product_id) AS products,\n               AVG(rating) AS avg_rating,\n               SUM(CASE WHEN sentiment = 'negative' THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS neg_rate,\n               MIN(review_date) AS first_date,\n               MAX(review_date) AS last_date\n          FROM reviews\n    ", 'SELECT COUNT(*) FROM aspect_mentions', 0, 'avg_rating', None, 3, 'neg_rate', 4, 'mentions']
+
+##########################################################################################
+# FILE aspects.cpython-311.pyc
+##########################################################################################
+## CODE <module>  args=()
+   doc: 'Aspect-level extraction with a FIXED output schema.\n\nFor every review the extractor emits zero or more mentions shaped like::\n\n    {"aspect": "Logistics", "sentiment": "Negative", "severity": 3,\n     "evidence": "It took nine days from order to delivery",\n     "actionable": true}\n\nRules (deliberately transparent / explainable, no model required):\n\n1. The review is split into clauses on punctuation.\n2. A clause is attached to every aspect whose keywords occur in it.\n3. Clause polarity comes from a polarity lexicon with negation handling;\n   when a clause carries no cue the review-level sentiment is inherited.\n4. ``severity`` (1-5) is an *issue* severity: positive mentions are 1,\n   neutral starts at 2, negative at 3, plus boosts for intensifiers,\n   severe terms and 1-star ratings.\n5. ``actionable`` is True when the mention points at an operationally\n   fixable problem (negative, or neutral with severity >= 3).\n6. Per (review, aspect) only the highest-severity mention is kept, so a\n   review never double-counts in the aggregates.\n'
+   names: ('__doc__', '__future__', 'annotations', 'logging', 're', 'config', 'MAX_EVIDENCE_LEN', 'models', 'AspectMention', 'getLogger', '__name__', 'log', 'EXTRACTOR_VERSION', 'compile', '_CLAUSE_SPLIT_RE', 'ASPECT_TAXONOMY', '__annotations__', 'ACTIONABLE_ASPECTS', 'POSITIVE_CUES', 'NEGATIVE_CUES', 'SEVERE_CUES', 'INTENSIFIERS', 'set', 'NEGATION_CHARS', 'NEGATION_WINDOW', 'NEGATION_PHRASES', 'NEGATION_PHRASE_WINDOW', '_CUE_WEIGHT', '_w', 'max', 'get', 'min', 'join', 'sorted', 'len', '_POLARITY_RE', '_SEVERE_RE', '_INTENSIFIER_RE', '_ASPECT_RES', 'split_clauses', '_is_negated', 'clause_polarity', 'severity_of', '_clip_evidence', 'extract_mentions')
+   consts: ['Aspect-level extraction with a FIXED output schema.\n\nFor every review the extractor emits zero or more mentions shaped like::\n\n    {"aspect": "Logistics", "sentiment": "Negative", "severity": 3,\n     "evidence": "It took nine days from order to delivery",\n     "actionable": true}\n\nRules (deliberately transparent / explainable, no model required):\n\n1. The review is split into clauses on punctuation.\n2. A clause is attached to every aspect whose keywords occur in it.\n3. Clause polarity comes from a polarity lexicon with negation handling;\n   when a clause carries no cue the review-level sentiment is inherited.\n4. ``severity`` (1-5) is an *issue* severity: positive mentions are 1,\n   neutral starts at 2, negative at 3, plus boosts for intensifiers,\n   severe terms and 1-star ratings.\n5. ``actionable`` is True when the mention points at an operationally\n   fixable problem (negative, or neutral with severity >= 3).\n6. Per (review, aspect) only the highest-severity mention is kept, so a\n   review never double-counts in the aggregates.\n', 0, ('annotations',), None, 1, ('MAX_EVIDENCE_LEN',), ('AspectMention',), 'rule-v1', '[，。！？；,.!?;、\\n\\r:：~～…]+', 'Efficacy', '疗效', 'product', True, ('效果', '疗效', '功效', '有效', '无效', '管用', '不管用', '见效', '作用', '改善', '缓解', '治愈', '调理', '管用', '见效快', '没效果', '没用', '不起作用', '没作用', '效果明显'), ('key', 'label_zh', 'label_en', 'category', 'actionable', 'keywords'), 'Quality', '品质', ('质量', '品质', '成色', '色泽', '干净', '饱满', '颗粒', '杂质', '掺假', '掺了', '发霉', '霉变', '变质', '潮湿', '受潮', '结块', '虫', '干瘪', '碎', '稀', '渣', '沉淀', '品相', '做工'), 'Taste', '口感气味', 'Taste & Smell', ('味道', '口感', '口味', '气味', '难喝', '好喝', '难吃', '好吃', '苦', '甜', '香', '腥', '酸', '怪味', '异味', '刺鼻', '难闻', '呛', '涩'), 'Packaging', '包装', 'fulfillment', ('包装', '盒子', '瓶子', '袋子', '密封', '外包装', '内包装', '塑封', '破损', '压坏', '压扁', '漏液', '漏了', '洒', '罐子', '瓶口', '开口', '封口'), 'Logistics', '物流', ('物流', '快递', '配送', '发货', '送货', '运送', '运输', '到货', '收货', '送达', '顺丰', '邮', '几天才到', '迟迟', '慢', '时效', '驿站', '取件'), 'Freshness', '日期新鲜', 'Expiry & Freshness', ('日期', '保质期', '有效期', '生产日期', '新鲜', '临期', '过期', '失效', '年限', '批号'), 'Price', '价格', False, ('价格', '价钱', '贵', '便宜', '实惠', '性价比', '划算', '超值', '优惠', '打折', '活动', '促销', '涨价', '不值', '值这个价', '白菜价', '花钱'), 'Authenticity', '正品真伪', ('正品', '假货', '假的', '真伪', '防伪', '授权', '山寨', '冒牌', '仿', '旗舰', '专柜', '药店同款', '渠道'), 'Service', '服务', 'service', ('服务', '客服', '态度', '售后', '店家', '卖家', '商家', '老板', '回复', '解答', '处理', '解决', '快递员', '小哥', '咨询'), 'SideEffect', '副作用', 'Side Effects', ('副作用', '过敏', '过敏体质', '拉肚子', '腹泻', '恶心', '呕吐', '头晕', '上火', '反胃', '不舒服', '刺激', '伤身', '肝肾', '中毒', '依赖'), 'Description', '描述相符', 'Description Match', ('描述', '图文', '详情页', '宣传', '广告', '相符', '一致', '跟说的不一样', '和图片', '图片不符', '实物', '实际上', '货不对板', '份量', '分量', '克数', '规格'), 'Usage', '用法用量', 'Usage & Dosage', ('用法', '用量', '剂量', '服用', '吃法', '泡水', '煎', '煮', '说明书', '冲服', '疗程', '一天几次', '饭前', '饭后', '叮嘱'), 'list[dict]', 'ASPECT_TAXONOMY', ('很好', '挺好', '不错', '效果好', '效果明显', '效果好', '满意', '喜欢', '有效', '管用', '见效', '改善', '缓解', '舒服', '治愈', '干净', '饱满', '新鲜', '完好', '完好无损', '密封', '香', '好喝', '好吃', '方便', '便宜', '实惠', '划算', '超值', '性价比', '正宗', '正品', '值得', '回购', '再来', '周到', '热情', '耐心', '专业', '仔细', '清晰', '赞', '棒', '惊喜', '放心', '信任', '认可', '快', '迅速', '及时', '当天', '完好', '精致', '精美', '严实', '结实', '态度好', '贴心', '细心', '解答', '耐心', '挺不错', '还可以', '挺不错的'), ('差评', '不好', '不行', '不满意', '失望', '后悔', '垃圾', '差劲', '糟糕', '坑', '骗', '忽悠', '虚假', '失望', '无效', '没效果', '没用', '没作用', '不起作用', '没得效果', '假货', '假的', '山寨', '冒牌', '掺假', '变质', '发霉', '霉变', '过期', '临期', '不新鲜', '破损', '压坏', '压扁', '漏液', '漏了', '洒了', '脏', '虫子', '异味', '怪味', '难闻', '难喝', '难吃', '刺鼻', '过敏', '拉肚子', '腹泻', '恶心', '呕吐', '头晕', '上火', '反胃', '不舒服', '副作用', '刺激', '中毒', '依赖', '伤身', '慢', '迟迟', '催', '贵', '太贵', '不值', '涨价', '态度差', '敷衍', '不耐烦', '推脱', '拖延', '不理', '没人管', '发错', '漏发', '少发', '缺', '不符', '不一致', '货不对板', '受潮', '结块', '干瘪', '杂质', '退货', '退款', '投诉', '浪费', '闲置', '不好用', '不行了', '差', '涩', '腥', '呛'), ('假货', '变质', '发霉', '霉变', '过期', '中毒', '过敏', '拉肚子', '腹泻', '呕吐', '头晕', '恶心', '投诉', '山寨', '冒充', '掺假', '虫子', '漏液', '爆炸', '伤身', '肝肾', '住院'), ('非常', '特别', '极其', '十分', '格外', '相当', '严重', '超级', '巨', '贼', '爆', '极', '太', '很', '死', '透顶', '透', '完全', '根本', '一点都', '一点也', '丝毫'), '不没无未别勿毫', 3, ('不用担心', '不用怕', '不必担心', '不存在', '并没有', '并无', '没有出现', '没出现', '不会出现', '杜绝假', '没买到假', '不是假', '没有假', '远离假'), 8, 'dict[str, int]', '_CUE_WEIGHT', -1, -2, '|', ('key', 'reverse'), 'dict[str, re.Pattern]', '_ASPECT_RES', 'text', 'str', 'return', 'list[str]', 'clause', 'start', 'int', 'word', 'bool', 'sentiment', 'rating', 'list[AspectMention]', ('text', 'str', 'return', 'list[str]'), ('clause', 'str', 'start', 'int', 'word', 'str', 'return', 'bool'), ('clause', 'str', 'return', 'int'), ('sentiment', 'str', 'clause', 'str', 'rating', 'int', 'return', 'int'), ('clause', 'str', 'return', 'str'), ('text', 'str', 'rating', 'int', 'sentiment', 'str', 'return', 'list[AspectMention]')]
+    ## CODE <setcomp>  args=('.0',)
+       doc: 'actionable'
+       names: ()
+       consts: ['actionable', 'key']
+    ## CODE <dictcomp>  args=('.0',)
+       doc: 'key'
+       names: ('re', 'compile', 'join', 'sorted', 'set', 'len')
+       consts: ['key', '|', 'keywords', True, ('key', 'reverse')]
+    ## CODE split_clauses  args=('text',)
+       names: ('_CLAUSE_SPLIT_RE', 'split')
+       consts: [None]
+        ## CODE <listcomp>  args=('.0',)
+           names: ('strip',)
+           consts: []
+    ## CODE _is_negated  args=('clause', 'start', 'word')
+       doc: 'True when a negation token or phrase precedes the cue word.'
+       names: ('NEGATION_CHARS', 'max', 'NEGATION_WINDOW', 'any', 'NEGATION_PHRASE_WINDOW', 'NEGATION_PHRASES')
+       consts: ['True when a negation token or phrase precedes the cue word.', 0, False, True]
+        ## CODE <genexpr>  args=('.0',)
+           names: ('NEGATION_CHARS',)
+           consts: [None]
+        ## CODE <genexpr>  args=('.0',)
+           names: ()
+           consts: [None]
+    ## CODE clause_polarity  args=('clause',)
+       doc: 'Sum of polarity cue weights in one clause (positive > 0).'
+       names: ('_POLARITY_RE', 'finditer', 'group', '_CUE_WEIGHT', '_is_negated', 'start')
+       consts: ['Sum of polarity cue weights in one clause (positive > 0).', 0]
+    ## CODE severity_of  args=('sentiment', 'clause', 'rating')
+       doc: 'Issue severity on a 1-5 scale (positive mentions are always 1).'
+       names: ('_SEVERE_RE', 'search', '_INTENSIFIER_RE', 'min')
+       consts: ['Issue severity on a 1-5 scale (positive mentions are always 1).', 'positive', 1, 'negative', 3, 2, 5]
+    ## CODE _clip_evidence  args=('clause',)
+       names: ('len', 'MAX_EVIDENCE_LEN', 'rstrip')
+       consts: [None, '…']
+    ## CODE extract_mentions  args=('text', 'rating', 'sentiment')
+       doc: 'Extract aspect mentions from one cleaned review text.'
+       names: ('split_clauses', '_ASPECT_RES', 'items', 'search', 'clause_polarity', 'severity_of', 'ACTIONABLE_ASPECTS', 'AspectMention', '_clip_evidence', 'get', 'severity', 'ASPECT_TAXONOMY')
+       consts: ['Extract aspect mentions from one cleaned review text.', 0, 'positive', 'negative', 'neutral', 3, ('aspect', 'sentiment', 'severity', 'evidence', 'actionable'), None]
+        ## CODE <listcomp>  args=('.0',)
+           names: ()
+           consts: []
+        ## CODE <genexpr>  args=('.0',)
+           doc: 'key'
+           names: ()
+           consts: ['key', None]
+
+##########################################################################################
+# FILE clean.cpython-311.pyc
+##########################################################################################
+## CODE <module>  args=()
+   doc: 'Cleaning rules: normalisation, validation, de-duplication.\n\nEvery adapter emits :class:`~chm.models.ReviewRecord`; this module turns it\ninto either a :class:`~chm.models.CleanedReview` or a\n:class:`~chm.models.RejectedReview` with an explicit reason.\n\nRejection reasons\n-----------------\n``empty_text``    no usable characters after normalisation\n``bad_rating``    rating missing and not derivable, or outside 1..5\n``bad_time``      timestamp missing or unparseable\n``bad_product``   product id missing\n'
+   names: ('__doc__', '__future__', 'annotations', 'hashlib', 're', 'unicodedata', 'datetime', 'config', 'MIN_TEXT_LEN', 'PLACEHOLDER_PATTERNS', 'SENTIMENT_ALIASES', 'SENTIMENT_BY_RATING', 'SHORT_TEXT_LEN', 'TIME_FORMATS', 'USER_HASH_LEN', 'USER_HASH_SALT', 'models', 'CleanedReview', 'RejectedReview', 'ReviewRecord', 'compile', '_CONTROL_RE', '_ZERO_WIDTH_RE', '_SPACE_RE', '_RUN_RE', 'join', '_PLACEHOLDER_RE', '_PROTECTED_PUNCT', 'enumerate', '_PUNCT_MAP', 'items', '_PUNCT_UNMAP', '_protect', '_restore', 'normalize_text', 'is_placeholder', 'coerce_rating', 'coerce_sentiment', 'parse_time', 'hash_user', 'dedupe_hash', 'clean_record')
+   consts: ['Cleaning rules: normalisation, validation, de-duplication.\n\nEvery adapter emits :class:`~chm.models.ReviewRecord`; this module turns it\ninto either a :class:`~chm.models.CleanedReview` or a\n:class:`~chm.models.RejectedReview` with an explicit reason.\n\nRejection reasons\n-----------------\n``empty_text``    no usable characters after normalisation\n``bad_rating``    rating missing and not derivable, or outside 1..5\n``bad_time``      timestamp missing or unparseable\n``bad_product``   product id missing\n', 0, ('annotations',), None, ('datetime',), 1, ('MIN_TEXT_LEN', 'PLACEHOLDER_PATTERNS', 'SENTIMENT_ALIASES', 'SENTIMENT_BY_RATING', 'SHORT_TEXT_LEN', 'TIME_FORMATS', 'USER_HASH_LEN', 'USER_HASH_SALT'), ('CleanedReview', 'RejectedReview', 'ReviewRecord'), '[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]', '[\u200b-\u200f\ufeff]', '[ \\t\u3000]+', '(.)\\1{3,}', '|', '，。！？；：、（）《》【】“”‘’—…～', 'text', 'str', 'return', 'bool', 'int | None', 'str | None', 'datetime | None', 'user_key', 'user_hash', 'product_id', 'review_time', 'rec', 'ReviewRecord', 'CleanedReview | RejectedReview', ('text', 'str', 'return', 'str'), ('text', 'str', 'return', 'bool'), ('return', 'int | None'), ('return', 'str | None'), ('return', 'datetime | None'), ('user_key', 'str', 'return', 'str'), ('user_hash', 'str', 'product_id', 'str', 'text', 'str', 'review_time', 'str', 'return', 'str'), ('rec', 'ReviewRecord', 'return', 'CleanedReview | RejectedReview')]
+    ## CODE <dictcomp>  args=('.0',)
+       names: ('chr',)
+       consts: [57344]
+    ## CODE <dictcomp>  args=('.0',)
+       names: ()
+       consts: []
+    ## CODE _protect  args=('text',)
+       names: ('join',)
+       consts: [None, '']
+        ## CODE <genexpr>  args=('.0',)
+           names: ('_PUNCT_MAP', 'get')
+           consts: [None]
+    ## CODE _restore  args=('text',)
+       names: ('join',)
+       consts: [None, '']
+        ## CODE <genexpr>  args=('.0',)
+           names: ('_PUNCT_UNMAP', 'get')
+           consts: [None]
+    ## CODE normalize_text  args=('text',)
+       doc: 'NFKC fold, drop control/zero-width chars, collapse noise.'
+       names: ('_restore', 'unicodedata', 'normalize', '_protect', 'str', '_ZERO_WIDTH_RE', 'sub', '_CONTROL_RE', 'replace', '_SPACE_RE', '_RUN_RE', 'strip')
+       consts: ['NFKC fold, drop control/zero-width chars, collapse noise.', None, '', 'NFKC', ' ', '\r', '\n', '\t', '\\1\\1']
+    ## CODE is_placeholder  args=('text',)
+       doc: "True for platform generated texts such as '此用户未填写评价内容'."
+       names: ('bool', '_PLACEHOLDER_RE', 'search')
+       consts: ["True for platform generated texts such as '此用户未填写评价内容'.", True]
+    ## CODE coerce_rating  args=('value',)
+       doc: "Accept 5, '5', '5星', 4.0 ... return an int in 1..5 or None."
+       names: ('isinstance', 'int', 'float', 'round', 'TypeError', 'ValueError', 'unicodedata', 'normalize', 'str', 'strip', 're', 'search', 'group')
+       consts: ["Accept 5, '5', '5星', 4.0 ... return an int in 1..5 or None.", None, 1, 5, 'NFKC', '(\\d+(?:\\.\\d+)?)']
+    ## CODE coerce_sentiment  args=('value',)
+       doc: 'Map 好评/中评/差评 and English aliases onto the canonical labels.'
+       names: ('str', 'strip', 'lower', 'SENTIMENT_ALIASES', 'get')
+       consts: ['Map 好评/中评/差评 and English aliases onto the canonical labels.', None]
+    ## CODE parse_time  args=('value',)
+       doc: 'Parse the timestamps seen in the dataset and in scraper exports.'
+       names: ('isinstance', 'datetime', 'replace', 'unicodedata', 'normalize', 'str', 'strip', 're', 'fullmatch', 'int', 'fromtimestamp', 'OSError', 'OverflowError', 'ValueError', 'TIME_FORMATS', 'strptime')
+       consts: ['Parse the timestamps seen in the dataset and in scraper exports.', None, '', 0, ('microsecond',), 'NFKC', '\\d{10,13}', 10000000000, 1000]
+    ## CODE hash_user  args=('user_key',)
+       doc: 'Salted, truncated hash - the only user identifier we persist.'
+       names: ('USER_HASH_SALT', 'hashlib', 'sha256', 'encode', 'hexdigest', 'USER_HASH_LEN')
+       consts: ['Salted, truncated hash - the only user identifier we persist.', '|', None, '', 'utf-8']
+    ## CODE dedupe_hash  args=('user_hash', 'product_id', 'text', 'review_time')
+       doc: 'Stable identity of a review: same user + product + text + time.'
+       names: ('join', 'hashlib', 'sha1', 'encode', 'hexdigest')
+       consts: ['Stable identity of a review: same user + product + text + time.', '|', 'utf-8']
+    ## CODE clean_record  args=('rec',)
+       doc: 'Validate + normalise one record. Never raises on dirty input.'
+       names: ('review_text', 'normalize_text', 'product_id', 'str', 'strip', 'RejectedReview', 'raw', 're', 'sub', 'coerce_rating', 'rating', 'coerce_sentiment', 'sentiment_label', 'parse_time', 'review_time', 'SENTIMENT_BY_RATING', 'append', 'len', 'MIN_TEXT_LEN', 'SHORT_TEXT_LEN', 'is_placeholder', 'hash_user', 'user_key', 'strftime', 'CleanedReview', 'dedupe_hash', 'source', 'source_ref')
+       consts: ['Validate + normalise one record. Never raises on dirty input.', None, '', 'bad_product', 'review_text', '\\.0$', 'positive', 5, 'rating_imputed', 'negative', 1, 'neutral', 3, 'bad_rating', 'bad_time', 'label_rating_mismatch', 'empty_text', 'too_short', 0, 'placeholder_text', '%Y-%m-%d %H:%M:%S', '%Y-%m-%d', 'scraper', ('dedupe_hash', 'product_id', 'user_hash', 'review_text', 'review_text_raw', 'rating', 'sentiment', 'sentiment_raw', 'review_time', 'review_date', 'source', 'source_ref', 'is_informative', 'flags')]
+
+##########################################################################################
+# FILE config.cpython-311.pyc
+##########################################################################################
+## CODE <module>  args=()
+   doc: 'Paths, constants and tunable thresholds for the pipeline.'
+   names: ('__doc__', '__future__', 'annotations', 'os', 'pathlib', 'Path', '__file__', 'resolve', 'parent', 'BASE_DIR', 'environ', 'get', 'DB_PATH', 'SCHEMA_PATH', 'DATASET_DIR', 'USER_HASH_SALT', 'USER_HASH_LEN', 'SENTIMENT_BY_RATING', 'SENTIMENT_ALIASES', 'TIME_FORMATS', 'PLACEHOLDER_PATTERNS', 'MIN_TEXT_LEN', 'SHORT_TEXT_LEN', 'MAX_EVIDENCE_LEN', 'ALL_PRODUCTS', 'VOLUME_SATURATION', 'DEFAULT_RECENT_DAYS', 'ALERT_MIN_MENTIONS', 'ALERT_NEG_RATE', 'ALERT_SEVERITY', 'ALERT_SPIKE_DELTA')
+   consts: ['Paths, constants and tunable thresholds for the pipeline.', 0, ('annotations',), None, ('Path',), 'CHM_DB', 'data', 'chm.db', 'schema.sql', 'CHM_DATASET_DIR', 'C:\\Users\\33368\\Desktop\\Chinese-Herbal-Medicine-Sentiment\\data', 'CHM_USER_SALT', 'chm-sentiment-v1', 16, 'negative', 'neutral', 'positive', (1, 2, 3, 4, 5), ('positive', 'pos', '好评', '正面', 'good', 'neutral', 'neu', '中评', '中性', 'mid', 'negative', 'neg', '差评', '负面', 'bad'), ('%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M', '%Y-%m-%d', '%Y/%m/%d %H:%M:%S', '%Y/%m/%d %H:%M', '%Y/%m/%d', '%Y年%m月%d日', '%Y-%m-%dT%H:%M:%S'), ('未填写评价', '没有填写评价', '未及时填写评价', '未填写评价内容', '默认好评', '该用户觉得商品不错', '用户未评价'), 1, 2, 60, '__ALL__', 30, 5, 0.25, 3.5, 0.15]
+
+##########################################################################################
+# FILE db.cpython-311.pyc
+##########################################################################################
+## CODE <module>  args=()
+   doc: 'SQLite access layer: connection, schema bootstrap, bulk writers.'
+   names: ('__doc__', '__future__', 'annotations', 'logging', 'sqlite3', 'time', 'pathlib', 'Path', 'typing', 'Iterable', 'Sequence', 'config', 'SCHEMA_PATH', 'models', 'CleanedReview', 'RejectedReview', 'getLogger', '__name__', 'log', 'BATCH_SIZE', 'connect', 'init_db', 'rows_to_dicts', 'query', 'start_run', 'finish_run', 'insert_rejects', '_INSERT_REVIEW', 'insert_reviews', '_flush', 'ensure_products', '_INSERT_MENTION', 'insert_mentions', 'refresh_products', 'seed_aspects')
+   consts: ['SQLite access layer: connection, schema bootstrap, bulk writers.', 0, ('annotations',), None, ('Path',), ('Iterable', 'Sequence'), 1, ('SCHEMA_PATH',), ('CleanedReview', 'RejectedReview'), 5000, 'db_path', 'str | Path', 'return', 'sqlite3.Connection', 'conn', 'None', 'rows', 'Iterable[sqlite3.Row]', 'list[dict]', (), 'sql', 'str', 'params', 'Sequence', '', 'source', 'source_ref', 'int', 'run_id', 'stats', 'dict', 500, 'rejects', 'Sequence[RejectedReview]', 'limit', '\nINSERT OR IGNORE INTO reviews\n    (dedupe_hash, product_id, user_hash, review_text, review_text_raw, rating,\n     sentiment, sentiment_raw, review_time, review_date, source, source_ref,\n     is_informative, flags, ingest_run_id)\nVALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)\n', 'reviews', 'Iterable[CleanedReview]', 'int | None', 'batch_size', 'tuple[int, int]', 'batch', 'list[tuple]', 'inserted', 'duplicates', 'product_ids', 'Iterable[str]', '\nINSERT OR REPLACE INTO aspect_mentions\n    (review_id, product_id, review_date, aspect, sentiment, severity,\n     evidence, actionable, rating, extractor)\nVALUES (?,?,?,?,?,?,?,?,?,?)\n', 'Iterable[tuple]', 'taxonomy', 'Sequence[dict]', ('db_path', 'str | Path', 'return', 'sqlite3.Connection'), ('conn', 'sqlite3.Connection', 'return', 'None'), ('rows', 'Iterable[sqlite3.Row]', 'return', 'list[dict]'), ((),), ('conn', 'sqlite3.Connection', 'sql', 'str', 'params', 'Sequence', 'return', 'list[dict]'), ('',), ('conn', 'sqlite3.Connection', 'source', 'str', 'source_ref', 'str', 'return', 'int'), ('conn', 'sqlite3.Connection', 'run_id', 'int', 'stats', 'dict', 'return', 'None'), (500,), ('conn', 'sqlite3.Connection', 'run_id', 'int', 'rejects', 'Sequence[RejectedReview]', 'limit', 'int', 'return', 'None'), ('conn', 'sqlite3.Connection', 'reviews', 'Iterable[CleanedReview]', 'run_id', 'int | None', 'batch_size', 'int', 'return', 'tuple[int, int]'), ('conn', 'sqlite3.Connection', 'batch', 'list[tuple]', 'inserted', 'int', 'duplicates', 'int', 'return', 'tuple[int, int]'), ('conn', 'sqlite3.Connection', 'product_ids', 'Iterable[str]', 'return', 'None'), ('conn', 'sqlite3.Connection', 'rows', 'Iterable[tuple]', 'batch_size', 'int', 'return', 'int'), ('conn', 'sqlite3.Connection', 'return', 'int'), ('conn', 'sqlite3.Connection', 'taxonomy', 'Sequence[dict]', 'return', 'int')]
+    ## CODE connect  args=('db_path',)
+       names: ('Path', 'parent', 'mkdir', 'sqlite3', 'connect', 'Row', 'row_factory', 'execute')
+       consts: [None, True, ('parents', 'exist_ok'), 'PRAGMA foreign_keys = ON', 'PRAGMA journal_mode = WAL', 'PRAGMA synchronous = NORMAL']
+    ## CODE init_db  args=('conn',)
+       doc: '(Re)create the schema from schema.sql.'
+       names: ('open', 'SCHEMA_PATH', 'executescript', 'read', 'commit')
+       consts: ['(Re)create the schema from schema.sql.', 'r', 'utf-8', ('encoding',), None]
+    ## CODE rows_to_dicts  args=('rows',)
+       names: ()
+       consts: [None]
+        ## CODE <listcomp>  args=('.0',)
+           names: ('dict',)
+           consts: []
+    ## CODE query  args=('conn', 'sql', 'params')
+       names: ('rows_to_dicts', 'execute', 'fetchall')
+       consts: [None]
+    ## CODE start_run  args=('conn', 'source', 'source_ref')
+       names: ('execute', 'time', 'strftime', 'commit', 'int', 'lastrowid')
+       consts: [None, 'INSERT INTO ingest_runs (source, source_ref, started_at) VALUES (?, ?, ?)', '%Y-%m-%d %H:%M:%S']
+    ## CODE finish_run  args=('conn', 'run_id', 'stats')
+       names: ('execute', 'time', 'strftime', 'get', 'commit')
+       consts: [None, 'UPDATE ingest_runs\n              SET finished_at = ?, rows_read = ?, rows_valid = ?,\n                  rows_inserted = ?, rows_duplicate = ?, rows_rejected = ?, notes = ?\n            WHERE id = ?', '%Y-%m-%d %H:%M:%S', 'read', 0, 'valid', 'inserted', 'duplicate', 'rejected', 'notes', '']
+    ## CODE insert_rejects  args=('conn', 'run_id', 'rejects', 'limit')
+       doc: 'Persist a bounded sample of rejects (audit trail, not a full dump).'
+       names: ('executemany', 'commit')
+       consts: ['Persist a bounded sample of rejects (audit trail, not a full dump).', None, 'INSERT INTO ingest_rejects (ingest_run_id, reason, payload) VALUES (?, ?, ?)']
+        ## CODE <listcomp>  args=('.0',)
+           names: ('reason', 'str', 'payload')
+           consts: [None, 500]
+    ## CODE insert_reviews  args=('conn', 'reviews', 'run_id', 'batch_size')
+       doc: 'Bulk insert cleaned reviews. Returns (inserted, duplicates_ignored).'
+       names: ('append', 'dedupe_hash', 'product_id', 'user_hash', 'review_text', 'review_text_raw', 'rating', 'sentiment', 'sentiment_raw', 'review_time', 'review_date', 'source', 'source_ref', 'is_informative', 'join', 'flags', 'len', '_flush', 'commit')
+       consts: ['Bulk insert cleaned reviews. Returns (inserted, duplicates_ignored).', 0, ',']
+    ## CODE _flush  args=('conn', 'batch', 'inserted', 'duplicates')
+       names: ('ensure_products', 'total_changes', 'executemany', '_INSERT_REVIEW', 'len')
+       consts: [None]
+        ## CODE <setcomp>  args=('.0',)
+           names: ()
+           consts: [1]
+    ## CODE ensure_products  args=('conn', 'product_ids')
+       doc: 'Create product rows on first sight (reviews have an FK to products).'
+       names: ('executemany', 'commit')
+       consts: ['Create product rows on first sight (reviews have an FK to products).', 'INSERT OR IGNORE INTO products (product_id) VALUES (?)', None]
+        ## CODE <listcomp>  args=('.0',)
+           names: ()
+           consts: []
+    ## CODE insert_mentions  args=('conn', 'rows', 'batch_size')
+       names: ('append', 'len', 'executemany', '_INSERT_MENTION', 'commit')
+       consts: [None, 0]
+    ## CODE refresh_products  args=('conn',)
+       doc: '(Re)build the products dimension from the reviews fact table.'
+       names: ('execute', 'commit', 'int', 'fetchone')
+       consts: ['(Re)build the products dimension from the reviews fact table.', "\n        INSERT INTO products (product_id, first_seen_at, last_seen_at,\n                              review_count, avg_rating, neg_rate, updated_at)\n        SELECT r.product_id,\n               MIN(r.review_time), MAX(r.review_time),\n               COUNT(*), AVG(r.rating),\n               SUM(CASE WHEN r.sentiment = 'negative' THEN 1 ELSE 0 END) * 1.0\n                   / COUNT(*),\n               datetime('now')\n          FROM reviews r\n         GROUP BY r.product_id\n        ON CONFLICT(product_id) DO UPDATE SET\n            first_seen_at = excluded.first_seen_at,\n            last_seen_at  = excluded.last_seen_at,\n            review_count  = excluded.review_count,\n            avg_rating    = excluded.avg_rating,\n            neg_rate      = excluded.neg_rate,\n            updated_at    = excluded.updated_at\n    ", 'DELETE FROM products WHERE product_id NOT IN (SELECT product_id FROM reviews)', 'SELECT COUNT(*) FROM products', 0]
+    ## CODE seed_aspects  args=('conn', 'taxonomy')
+       names: ('executemany', 'enumerate', 'commit', 'len')
+       consts: [None, 'INSERT OR REPLACE INTO aspects\n               (aspect_key, label_zh, label_en, category, actionable_by_default, sort_order)\n           VALUES (?,?,?,?,?,?)']
+        ## CODE <listcomp>  args=('.0',)
+           doc: 'key'
+           names: ('int',)
+           consts: ['key', 'label_zh', 'label_en', 'category', 'actionable']
+
+##########################################################################################
+# FILE ingest.cpython-311.pyc
+##########################################################################################
+## CODE <module>  args=()
+   doc: 'Import pipeline: adapter -> cleaning -> SQLite.'
+   names: ('__doc__', '__future__', 'annotations', 'collections', 'logging', 'typing', 'Iterable', 'Iterator', '', 'db', 'adapters', 'BaseAdapter', 'aspects', 'ASPECT_TAXONOMY', 'EXTRACTOR_VERSION', 'extract_mentions', 'clean', 'clean_record', 'models', 'CleanedReview', 'RejectedReview', 'ReviewRecord', 'getLogger', '__name__', 'log', 'clean_stream', 'run_ingest', 'BATCH_SIZE', 'run_extract')
+   consts: ['Import pipeline: adapter -> cleaning -> SQLite.', 0, ('annotations',), None, ('Iterable', 'Iterator'), 1, ('db',), ('BaseAdapter',), ('ASPECT_TAXONOMY', 'EXTRACTOR_VERSION', 'extract_mentions'), ('clean_record',), ('CleanedReview', 'RejectedReview', 'ReviewRecord'), 'records', 'Iterable[ReviewRecord]', 'limit', 'int | None', 'return', 'Iterator[CleanedReview | RejectedReview]', '', 'adapter', 'BaseAdapter', 'source_ref', 'str', 'dict', True, 'only_missing', 'bool', 'batch_size', 'int', (None,), ('records', 'Iterable[ReviewRecord]', 'limit', 'int | None', 'return', 'Iterator[CleanedReview | RejectedReview]'), (None, ''), ('adapter', 'BaseAdapter', 'limit', 'int | None', 'source_ref', 'str', 'return', 'dict'), ('limit', 'int | None', 'only_missing', 'bool', 'batch_size', 'int', 'return', 'dict')]
+    ## CODE clean_stream  args=('records', 'limit')
+       doc: 'Clean records one by one (streaming: the dataset never fits twice).'
+       names: ('enumerate', 'clean_record')
+       consts: ['Clean records one by one (streaming: the dataset never fits twice).', None]
+    ## CODE run_ingest  args=('conn', 'adapter', 'limit', 'source_ref')
+       doc: 'Import one source into the database and return run statistics.'
+       names: ('db', 'start_run', 'source', 'str', 'path', 'collections', 'Counter', 'clean_stream', 'iter_records', 'isinstance', 'RejectedReview', 'reason', 'len', 'append', 'BATCH_SIZE', 'log', 'info', 'insert_rejects', 'refresh_products', 'seed_aspects', 'ASPECT_TAXONOMY', 'items', 'finish_run')
+       consts: ['Import one source into the database and return run statistics.', 'return', 'None', ('limit',), 'read', 1, 'rejected', 'reject:', 500, 'valid', '... %s rows read, %s inserted', 'inserted', 'duplicate', ('run_id', 'read', 'valid', 'inserted', 'duplicate', 'rejected', 'products', 'reject_reasons'), 'ingest finished: %s', ('return', 'None')]
+        ## CODE flush  args=()
+           names: ('db', 'insert_reviews', 'clear')
+           consts: [None, 'inserted', 'duplicate']
+        ## CODE <dictcomp>  args=('.0',)
+           doc: 'reject:'
+           names: ('startswith', 'split')
+           consts: ['reject:', ':', 1]
+    ## CODE run_extract  args=('conn', 'limit', 'only_missing', 'batch_size')
+       doc: 'Run aspect extraction over the stored reviews and persist mentions.'
+       names: ('db', 'seed_aspects', 'ASPECT_TAXONOMY', 'int', 'execute', 'extract_mentions', 'append', 'aspect', 'sentiment', 'severity', 'evidence', 'actionable', 'EXTRACTOR_VERSION', 'len', 'insert_mentions', 'log', 'info')
+       consts: ['Run aspect extraction over the stored reviews and persist mentions.', 'WHERE r.is_informative = 1', ' AND r.id NOT IN (SELECT review_id FROM aspect_mentions)', 'SELECT r.id, r.product_id, r.review_date, r.rating, r.sentiment, r.review_text FROM reviews r ', ' LIMIT ', 0, 1, 'review_text', 'rating', 'sentiment', 'id', 'product_id', 'review_date', 20000, '... extracted %s reviews', ('reviews_scanned', 'mentions_written', 'extractor'), 'extraction finished: %s']
+
+##########################################################################################
+# FILE models.cpython-311.pyc
+##########################################################################################
+## CODE <module>  args=()
+   doc: 'Canonical data structures shared by adapters, cleaning and storage.'
+   names: ('__doc__', '__future__', 'annotations', 'dataclasses', 'dataclass', 'field', 'typing', 'Any', 'ReviewRecord', 'CleanedReview', 'RejectedReview', 'AspectMention')
+   consts: ['Canonical data structures shared by adapters, cleaning and storage.', 0, ('annotations',), ('dataclass', 'field'), ('Any',), 'ReviewRecord', 'CleanedReview', 'RejectedReview', 'AspectMention', None]
+    ## CODE ReviewRecord  args=()
+       doc: 'ReviewRecord'
+       names: ('__name__', '__module__', '__qualname__', '__doc__', '__annotations__', 'rating', 'sentiment_label', 'review_time', 'source', 'source_ref', 'field', 'dict', 'raw')
+       consts: ['ReviewRecord', 'Normalised review produced by any adapter (dataset or scraper).', 'str', 'product_id', 'user_key', 'review_text', None, 'Any', 'rating', 'sentiment_label', 'review_time', 'scraper', 'source', '', 'source_ref', ('default_factory',), 'dict', 'raw']
+    ## CODE CleanedReview  args=()
+       doc: 'CleanedReview'
+       names: ('__name__', '__module__', '__qualname__', '__doc__', '__annotations__')
+       consts: ['CleanedReview', 'A review that passed validation and is ready to be stored.', 'str', 'dedupe_hash', 'product_id', 'user_hash', 'review_text', 'review_text_raw', 'int', 'rating', 'sentiment', 'str | None', 'sentiment_raw', 'review_time', 'review_date', 'source', 'source_ref', 'is_informative', 'list[str]', 'flags', None]
+    ## CODE RejectedReview  args=()
+       doc: 'RejectedReview'
+       names: ('__name__', '__module__', '__qualname__', '__doc__', '__annotations__')
+       consts: ['RejectedReview', 'A review that failed validation (kept for audit only).', 'str', 'reason', 'dict', 'payload', None]
+    ## CODE AspectMention  args=()
+       doc: 'AspectMention'
+       names: ('__name__', '__module__', '__qualname__', '__doc__', '__annotations__', 'to_dict')
+       consts: ['AspectMention', 'Extraction output with the FIXED schema.\n\n    JSON representation::\n\n        {"aspect": "Logistics", "sentiment": "Negative", "severity": 3,\n         "evidence": "It took nine days from order to delivery",\n         "actionable": true}\n    ', 'str', 'aspect', 'sentiment', 'int', 'severity', 'evidence', 'bool', 'actionable', True, 'title_case', 'return', 'dict', None, (True,), ('title_case', 'bool', 'return', 'dict')]
+        ## CODE to_dict  args=('self', 'title_case')
+           names: ('aspect', 'sentiment', 'capitalize', 'severity', 'evidence', 'bool', 'actionable')
+           consts: [None, ('aspect', 'sentiment', 'severity', 'evidence', 'actionable')]
