@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>中药电商评论洞察看板 · E-commerce Review Insight</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f855a'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' fill='white' text-anchor='middle'%3ECHM%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/app.css" />
+<script src="vendor/echarts.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">CHM</div>
+    <div class="brand-text">
+      <h1>E-commerce Review Insight <span class="brand-zh">· 电商评论洞察与周报自动化系统</span></h1>
+      <p id="brand-sub">A Case Study on Chinese Herbal Medicine E-commerce Reviews</p>
+    </div>
+  </div>
+  <div class="topbar-meta">
+    <span class="pill pill-data" id="meta-dataset">dataset</span>
+    <span class="pill" id="meta-updated">—</span>
+    <button class="btn btn-ghost" id="btn-refresh" title="重新拉取数据">刷新</button>
+    <button class="btn btn-primary" id="btn-print">导出 / 打印周报</button>
+  </div>
+</header>
+
+<section class="filterbar">
+  <label class="field">
+    <span>商品范围</span>
+    <select id="sel-product"><option value="__ALL__">全部商品</option></select>
+  </label>
+  <label class="field">
+    <span>时间窗口</span>
+    <select id="sel-window"></select>
+  </label>
+  <label class="field field-date">
+    <span>自定义起始</span>
+    <input type="date" id="inp-start" />
+  </label>
+  <label class="field field-date">
+    <span>自定义结束</span>
+    <input type="date" id="inp-end" />
+  </label>
+  <label class="field">
+    <span>时间粒度</span>
+    <select id="sel-gran">
+      <option value="day">按日</option>
+      <option value="week" selected>按周</option>
+      <option value="month">按月</option>
+    </select>
+  </label>
+  <div class="filterbar-right">
+    <span class="badge-mode" id="badge-mode">API 模式</span>
+    <span class="badge-scope" id="badge-scope">—</span>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview">总览看板</button>
+  <button class="tab" data-tab="products">商品与问题</button>
+  <button class="tab" data-tab="evidence">证据下钻</button>
+  <button class="tab" data-tab="weekly">自动周报</button>
+</nav>
+
+<main>
+  <!-- ---------------------------------------------------------------- -->
+  <section class="panel active" id="panel-overview">
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>方面风险排行榜</h2>
+          <span class="hint">risk = 差评率 × 严重度 × 体积权重；点击柱体查看原文</span>
+        </div>
+        <div class="chart chart-md" id="chart-risk"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>方面 × 情感 矩阵</h2>
+          <span class="hint">颜色深浅 = 该情感占比；点击单元格下钻</span>
+        </div>
+        <div class="chart chart-md" id="chart-heatmap"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>趋势分析</h2>
+        <div class="seg" id="seg-metric">
+          <button class="seg-btn active" data-metric="neg_rate">差评率</button>
+          <button class="seg-btn" data-metric="mentions">提及量</button>
+          <button class="seg-btn" data-metric="risk_score">风险分</button>
+          <button class="seg-btn" data-metric="avg_severity">平均严重度</button>
+        </div>
+      </div>
+      <div class="chips" id="chips-aspect"></div>
+      <div class="chart chart-lg" id="chart-trend"></div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-head"><h2>评论量与评分走势</h2></div>
+        <div class="chart chart-md" id="chart-volume"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>环比变化 · Δ差评率</h2>
+          <span class="hint">当前窗口 vs 等长上一窗口</span>
+        </div>
+        <div class="chart chart-md" id="chart-compare"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>运营告警</h2><span class="hint">自动生成：高风险方面 + 环比突增</span></div>
+      <div class="alert-list" id="alert-list"></div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------------- -->
+  <section class="panel" id="panel-products">
+    <div class="card">
+      <div class="card-head">
+        <h2>商品健康度分布</h2>
+        <span class="hint">横轴 = 评论数（对数），纵轴 = 差评率，气泡大小 = 风险分；点击气泡筛选该商品</span>
+      </div>
+      <div class="chart chart-lg" id="chart-scatter"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>商品对比</h2>
+        <span class="hint">最多选择 4 个商品；点击表格行也可加入对比</span>
+      </div>
+      <div class="chips" id="chips-compare"></div>
+      <div class="chart chart-md" id="chart-compare-products"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>商品明细</h2><span class="hint">按差评率排序</span></div>
+      <div class="table-wrap"><table class="data-table" id="table-products"></table></div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------------- -->
+  <section class="panel" id="panel-evidence">
+    <div class="card">
+      <div class="card-head"><h2>证据下钻</h2><span class="hint">任意结论都可以追回到原始评论</span></div>
+      <div class="filters-inline">
+        <label class="field"><span>方面</span><select id="ev-aspect"><option value="">全部方面</option></select></label>
+        <label class="field"><span>情感</span>
+          <select id="ev-sentiment">
+            <option value="">全部</option>
+            <option value="negative">负面</option>
+            <option value="neutral">中性</option>
+            <option value="positive">正面</option>
+          </select>
+        </label>
+        <label class="field"><span>最低严重度</span>
+          <select id="ev-severity">
+            <option value="1">≥ 1</option><option value="2">≥ 2</option><option value="3">≥ 3</option>
+            <option value="4">≥ 4</option><option value="5">= 5</option>
+          </select>
+        </label>
+        <label class="field field-grow"><span>关键词</span><input type="search" id="ev-q" placeholder="搜索原文，如：发霉 / 物流 / 假货" /></label>
+        <button class="btn btn-primary" id="ev-search">查询</button>
+      </div>
+      <div class="evidence-head">
+        <span id="ev-count">—</span>
+        <span class="hint">高亮片段为模型抽取到的逐字证据</span>
+      </div>
+      <div class="evidence-list" id="evidence-list"></div>
+      <div class="evidence-more"><button class="btn btn-ghost" id="ev-more">加载更多</button></div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------------- -->
+  <section class="panel" id="panel-weekly">
+    <div class="card report-card">
+      <div class="card-head">
+        <h2>自动生成的运营周报</h2>
+        <span class="hint">由聚合层确定性生成，可直接打印为 PDF 放入报告附录</span>
+      </div>
+      <div id="weekly-report" class="report"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>
+    <strong id="footer-course">MIS2001 26Fall</strong> · Intermediate Report Prototype ·
+    Instructor: Prof. J. Leon Zhao (SME, CUHK Shenzhen)
+  </div>
+  <div id="footer-team">Team: 卢怡冰 (124020298) · 项翌轩 (123090659) · 叶晶菁 (326010004) · 羊翊宁 (123020304)</div>
+  <div id="footer-source">Data: Chinese-Herbal-Medicine-Sentiment (OpenModels, HuggingFace, MIT) · extractor: rule-v1</div>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
