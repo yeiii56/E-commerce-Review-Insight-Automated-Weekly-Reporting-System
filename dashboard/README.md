@@ -115,8 +115,12 @@ python dashboard/build_static.py --top-products 15 --windows "90d,365d,all" --ev
 
 ## 6. GitHub 合并与公开 Demo
 
-**公开 Demo（CloudStudio，任何网络可访问）**  
-<http://5835efaaaf5d49dd9787a41b77e52ce2.codebuddy.cloudstudio.run>
+**公开 Demo · API 模式（推荐，全量 230717 条评论 + 259 商品，实时点击下钻）**  
+<http://0ad1d5cd1d5a4b7fba77db5b93c69811.codebuddy.cloudstudio.run>
+
+云端用原始 parquet 通过 `chm.cli`（init-db → ingest → extract → stats）重建了**完整数据库**，未做任何抽样或压缩：
+reviews 230888 / mentions 368716 / 259 个商品全部可点，点气泡、切商品、热力图下钻都是实时查询。
+若只需纯静态部署（无需后端/数据库），用 `python dashboard/build_static.py` 生成 `site/`，其中气泡点击仅对预置的 Top8 商品有效，其它商品会给出提示。
 
 部署的是 `dashboard/site/` 静态包（含 `data/bundle.json`），无需后端和 240 MB 的 `chm.db`。
 任何改动前端后，先同步到 `site/` 或在能访问 `chm.db` 的环境执行 `python dashboard/build_static.py`。
