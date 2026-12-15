@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.log
+.DS_Store
+_intermediate_report.txt

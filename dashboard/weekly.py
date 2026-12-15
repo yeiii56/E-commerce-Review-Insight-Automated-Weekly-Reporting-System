@@ -114,6 +114,32 @@ DEFAULT_PLAYBOOK = {
     "priority": "P2",
 }
 
+# Safety net for the weekly report: the rule-based extractor occasionally tags
+# a positive clause as "negative" (e.g. "送货特别快"). Use explicit polarity
+# cues to keep such lines out of the "issue evidence" section. This is a
+# presentation-layer guard only — the warehouse labels are left untouched.
+_POSITIVE_CUES = (
+    "特别快", "很快", "速度快", "送货快", "物流快", "划算", "便宜", "实惠", "超值",
+    "新鲜", "很新鲜", "特别新鲜", "很好", "不错", "满意", "喜欢", "正品", "放心",
+    "给力", "很棒", "点赞", "推荐", "效果好", "质量好", "包装好", "物美价廉",
+    "不用担心", "囤起来", "慢慢用", "性价比", "细腻", "不粘腻", "划算",
+)
+_NEGATIVE_CUES = (
+    "很慢", "太慢", "好慢", "速度慢", "送货慢", "物流慢", "贵", "过敏", "假货", "假",
+    "发霉", "坏了", "破损", "差评", "失望", "难用", "没用", "过期", "副作用", "不好",
+    "太甜", "退货", "投诉", "问题", "漏", "臭", "变质", "不新鲜", "急需改善", "建议改进",
+)
+
+
+def _looks_positive(text: str) -> bool:
+    """True when a quote reads clearly positive and has no complaint cue.
+
+    Note: the bare character "慢" is intentionally excluded from the negative
+    cues, because "慢慢用" (use it slowly / stock up) is a positive phrase.
+    """
+    t = text or ""
+    return any(cue in t for cue in _POSITIVE_CUES) and not any(cue in t for cue in _NEGATIVE_CUES)
+
 
 def _shift(date: str, days: int) -> str:
     return (datetime.strptime(date, "%Y-%m-%d") + timedelta(days=days)).strftime("%Y-%m-%d")
@@ -182,7 +208,39 @@ def build_weekly_report(
     def _rate(aspect: str) -> float:
         return float(previous.get(aspect, {}).get("neg_rate", 0.0) or 0.0)
 
-    ranked = sorted(current.values(), key=lambda r: (-r["risk_score"], -r["neg_rate"], -r["mention_count"]))
+    def negative_evidence(aspect: str, limit: int = 3) -> list:
+        """Verbatim quotes that are actually negative.
+
+        ``aggregate.sample_evidence`` sorts by severity without filtering
+        sentiment, which can surface positive lines such as "日期很新鲜".
+        A weekly *issue* must be backed by complaints, so keep only negative
+        mentions (fall back to neutral only if no negative quote exists).
+        """
+        rows = aggregate.sample_evidence(conn, aspect, product_id, start, end, limit=50)
+        neg = [r for r in rows if r.get("sentiment") == "negative" and not _looks_positive(r.get("evidence"))]
+        picked = neg[:limit]
+        if len(picked) < limit:
+            extra = [
+                r for r in rows
+                if r.get("sentiment") == "neutral" and not _looks_positive(r.get("evidence")) and r not in picked
+            ]
+            picked += extra[: limit - len(picked)]
+        return picked
+
+    # A "problem" must be driven by complaints, not by a huge volume of mostly
+    # positive mentions. Rank by negative volume x negative rate; risk_score is
+    # shown as context but no longer decides the Top-3.
+    for row in current.values():
+        row["neg_mentions"] = int(row.get("neg_count") or 0)
+    ranked = sorted(
+        current.values(),
+        key=lambda r: (
+            -(r["neg_mentions"] * r["neg_rate"]),
+            -r["neg_rate"],
+            -r["neg_mentions"],
+        ),
+    )
+    ranked = [r for r in ranked if r["neg_mentions"] > 0]
 
     top_issues = []
     for rank, row in enumerate(ranked[:top_n], start=1):
@@ -191,7 +249,7 @@ def build_weekly_report(
         prev_rate = _rate(aspect)
         delta = round(row["neg_rate"] - prev_rate, 4)
         play = ACTION_PLAYBOOK.get(aspect, DEFAULT_PLAYBOOK)
-        evidence = aggregate.sample_evidence(conn, aspect, product_id, start, end, limit=3)
+        evidence = negative_evidence(aspect, limit=3)
         for item in evidence:
             item["label_zh"] = label_zh
         top_issues.append(
